@@ -1,0 +1,123 @@
+"""
+All of the site's content lives in this file.
+Edit the values below and refresh the page — no other file needs to change.
+
+Anything left as an empty string "" or empty list [] is simply hidden on the site,
+so you can fill sections in one at a time.
+"""
+
+PROFILE = {
+    "name": "Nishanth P",
+    "initials": "NP",  # shown in the hero if static/img/profile.jpg is missing
+    "title": "Aspiring Software Developer",
+    "tagline": "Final-year CSE student · Python, SQL & Flask · Seeking software developer roles",
+    "location": "Bengaluru, India",
+    "about": (
+        "Final-year Computer Science & Engineering student at K S Institute of Technology with hands-on "
+        "experience in Python, SQL and Flask. I've built real-time AI/ML and web applications, including a "
+        "computer-vision driver drowsiness detection system and a gig-economy marketplace. "
+        "I'm looking for a software developer internship or role where I can build impactful software."
+    ),
+    "email": "nishanthshetty620@gmail.com",
+    "phone": "+91 74117 48091",
+    "github": "https://github.com/Nishanth031105",
+    "linkedin": "https://www.linkedin.com/in/nishanthp-shetty/",
+    "resume_pdf": "resume.pdf",
+}
+
+EDUCATION = [
+    {
+        "degree": "B.E. in Computer Science & Engineering",
+        "school": "K S Institute of Technology, Bengaluru",
+        "years": "2023 – 2027",
+        "detail": "CGPA: 7.71 / 10",
+    },
+    {
+        "degree": "Class XII",
+        "school": "",
+        "years": "",
+        "detail": "89.4%",
+    },
+]
+
+SKILLS = [
+    {"group": "Languages", "items": ["Python", "SQL"]},
+    {"group": "Web", "items": ["HTML", "CSS", "Flask"]},
+    {"group": "Databases", "items": ["MySQL"]},
+    {"group": "Tools", "items": ["Git", "GitHub", "VS Code", "MySQL Workbench"]},
+    {"group": "Core CS", "items": ["Data Structures & Algorithms", "OOP", "Operating Systems", "Computer Networks"]},
+]
+
+PUBLICATION = {
+    "title": "WakeNet: Real-Time Driver Drowsiness Detection Using YOLOv8 and Vision Transformers",
+    "journal": "IJARBEST, Vol. 12, Issue 9, September 2026, pp. 40–47",
+    "conference": "Presented at the 17th International Conference on Recent Engineering and Technology (ICRET 2026)",
+    "authors": "Dr. Sunita Chalageri, Priyadharshini E P, Namratha M H, Nishanth P, Nikhil Kumar P E",
+    "url": "https://ijarbest.com/journal/V12i9",
+    "summary": (
+        "Co-authored research combining YOLOv8 face-region detection with Vision Transformers "
+        "and CLAHE low-light enhancement to catch micro-blinks and yawns in real time."
+    ),
+}
+
+PROJECTS = [
+    {
+        "name": "Traffic Congestion Prediction",
+        "kicker": "Data · Python",
+        "summary": "Predicts traffic congestion using histogram analysis and real-time data.",
+        "highlights": [
+            "Processes historical and real-time traffic data to analyse traffic patterns and estimate congestion levels.",
+            "Applies data-processing and prediction techniques to flag congestion-prone routes and support better route planning.",
+        ],
+        "stack": ["Python", "Real-time data processing"],
+        "links": [{"label": "Code", "url": "https://github.com/Nishanth031105/traffic-conjestion"}],
+    },
+    {
+        "name": "AquaAlert",
+        "kicker": "Disaster management",
+        "summary": "A flood management and early-alert system.",
+        "highlights": [],
+        "stack": ["HTML", "CSS"],
+        "links": [{"label": "Code", "url": "https://github.com/Nishanth031105/AquaAlert"}],
+    },
+    {
+        "name": "Gig Platform",
+        "kicker": "Web platform",
+        "summary": "A real-time platform for finding and posting gig-based work.",
+        "highlights": [
+            "Connects workers with clients for short-term jobs through real-time job posting and application management.",
+            "Designed the MySQL database schema and wrote the SQL queries for users, jobs, applications and platform data.",
+        ],
+        "stack": ["Python", "SQL", "MySQL"],
+        "links": [{"label": "Code", "url": "https://github.com/Nishanth031105/gig-platform"}],
+    },
+    {
+        "name": "NoNap",
+        "kicker": "Team project · Road safety",
+        "summary": "Real-time driver drowsiness detection app built on the WakeNet research.",
+        "highlights": [
+            "Analyses live camera feeds with computer vision and Vision Transformers to detect signs of drowsiness.",
+            "Detects fatigue early and alerts the driver to help reduce accidents caused by drowsy driving.",
+        ],
+        "stack": ["Python", "YOLOv8", "ViT", "FastAPI"],
+        "links": [{"label": "Code", "url": "https://github.com/priyadharshiniep05/NoNap"}],
+    },
+]
+
+EXPERIENCE = [
+    {
+        "role": "Volunteer",
+        "org": "Sentinel Hack 6.0",
+        "dates": "April 2026",
+        "points": ["Volunteered at the 24-hour state-level hackathon organised by the CSE department, K S Institute of Technology."],
+    },
+    {
+        "role": "Participant",
+        "org": "Hackathons",
+        "dates": "Multiple events",
+        "points": ["Hackzion v2, Hackzion v3, Axiom, Nullpoint and Innovathon."],
+    },
+]
+
+# Certificates: just drop .jpg / .png / .webp images into static/certificates/.
+# The file name becomes the caption ("aws-cloud-practitioner.png" -> "Aws Cloud Practitioner").

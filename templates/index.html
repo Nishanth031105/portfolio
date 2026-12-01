@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ profile.name }} · {{ profile.title }}</title>
+  <meta name="description" content="{{ profile.name }} — {{ profile.title }}. {{ profile.tagline }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <!-- ===== Top bar ===== -->
+  <header class="topbar">
+    <a href="#home" class="brand">{{ profile.initials }}</a>
+    <nav class="nav">
+      {% if profile.about or education %}<a href="#about">About</a>{% endif %}
+      {% if skills %}<a href="#skills">Skills</a>{% endif %}
+      {% if publication %}<a href="#research">Research</a>{% endif %}
+      <a href="#projects">Projects</a>
+      {% if experience %}<a href="#experience">Experience</a>{% endif %}
+      {% if certificates %}<a href="#certificates">Certificates</a>{% endif %}
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main class="snap">
+
+    <!-- ===== Hero (split screen) ===== -->
+    <section id="home" class="section hero">
+      <div class="hero-left reveal">
+        <p class="eyebrow">Portfolio · {{ year }}</p>
+        <h1 class="hero-name">{{ profile.name }}</h1>
+        <p class="hero-title">{{ profile.title }}</p>
+        <p class="hero-tagline">{{ profile.tagline }}</p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-solid">View projects</a>
+          {% if profile.resume_pdf %}
+          <a href="{{ url_for('static', filename=profile.resume_pdf) }}" class="btn btn-line" target="_blank" rel="noopener">Résumé</a>
+          {% else %}
+          <a href="#contact" class="btn btn-line">Get in touch</a>
+          {% endif %}
+        </div>
+        <ul class="hero-meta">
+          {% if profile.location %}<li>{{ profile.location }}</li>{% endif %}
+          <li><a href="{{ profile.github }}" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href="{{ profile.linkedin }}" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        </ul>
+      </div>
+      <div class="hero-right reveal">
+        {% if photo %}
+          <img src="{{ url_for('static', filename=photo) }}" alt="Portrait of {{ profile.name }}" class="portrait">
+        {% else %}
+          <div class="monogram" aria-hidden="true">{{ profile.initials }}</div>
+        {% endif %}
+      </div>
+      <a href="#{{ 'about' if (profile.about or education) else 'projects' }}" class="scroll-cue" aria-label="Scroll down">Scroll ↓</a>
+    </section>
+
+    <!-- ===== About + Education ===== -->
+    {% if profile.about or education %}
+    <section id="about" class="section">
+      <div class="container two-col">
+        <div class="reveal">
+          <p class="section-num">01</p>
+          <h2 class="section-title">About</h2>
+          {% if profile.about %}<p class="lead">{{ profile.about }}</p>{% endif %}
+        </div>
+        {% if education %}
+        <div class="reveal">
+          <h3 class="sub-title">Education</h3>
+          <ul class="timeline">
+            {% for e in education %}
+            <li>
+              <span class="mono">{{ e.years }}</span>
+              <strong>{{ e.degree }}</strong>
+              <span>{{ e.school }}</span>
+              {% if e.detail %}<span class="muted">{{ e.detail }}</span>{% endif %}
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+    {% endif %}
+
+    <!-- ===== Skills ===== -->
+    {% if skills %}
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="reveal">
+          <p class="section-num">02</p>
+          <h2 class="section-title">Skills</h2>
+        </div>
+        <div class="skills-grid">
+          {% for s in skills %}
+          <div class="skill-row reveal">
+            <span class="skill-group">{{ s.group }}</span>
+            <ul class="chips">
+              {% for item in s["items"] %}<li>{{ item }}</li>{% endfor %}
+            </ul>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    <!-- ===== Research ===== -->
+    {% if publication %}
+    <section id="research" class="section section-invert">
+      <div class="container">
+        <div class="reveal">
+          <p class="section-num">03</p>
+          <h2 class="section-title">Research</h2>
+        </div>
+        <article class="paper reveal">
+          <p class="mono">{{ publication.journal }}</p>
+          <h3 class="paper-title">{{ publication.title }}</h3>
+          <p>{{ publication.summary }}</p>
+          <p class="muted">{{ publication.authors }}</p>
+          <p class="muted">{{ publication.conference }}</p>
+          {% if publication.url %}
+          <a href="{{ publication.url }}" class="btn btn-line-invert" target="_blank" rel="noopener">Read the paper ↗</a>
+          {% endif %}
+        </article>
+      </div>
+    </section>
+    {% endif %}
+
+    <!-- ===== Projects ===== -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="reveal">
+          <p class="section-num">04</p>
+          <h2 class="section-title">Projects</h2>
+        </div>
+        <div class="project-grid">
+          {% for p in projects %}
+          <article class="card reveal">
+            <p class="mono">{{ p.kicker }}</p>
+            <h3 class="card-title">{{ p.name }}</h3>
+            <p>{{ p.summary }}</p>
+            {% if p.highlights %}
+            <ul class="bullets">
+              {% for h in p.highlights %}<li>{{ h }}</li>{% endfor %}
+            </ul>
+            {% endif %}
+            <ul class="chips chips-sm">
+              {% for t in p.stack %}<li>{{ t }}</li>{% endfor %}
+            </ul>
+            <div class="card-links">
+              {% for l in p.links %}
+              <a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} ↗</a>
+              {% endfor %}
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Experience ===== -->
+    {% if experience %}
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="reveal">
+          <p class="section-num">05</p>
+          <h2 class="section-title">Experience</h2>
+        </div>
+        <ul class="timeline timeline-wide">
+          {% for x in experience %}
+          <li class="reveal">
+            <span class="mono">{{ x.dates }}</span>
+            <strong>{{ x.role }} · {{ x.org }}</strong>
+            {% if x.points %}
+            <ul class="bullets">{% for pt in x.points %}<li>{{ pt }}</li>{% endfor %}</ul>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+    {% endif %}
+
+    <!-- ===== Certificates ===== -->
+    {% if certificates %}
+    <section id="certificates" class="section">
+      <div class="container">
+        <div class="reveal">
+          <p class="section-num">06</p>
+          <h2 class="section-title">Certificates</h2>
+        </div>
+        <div class="cert-grid">
+          {% for c in certificates %}
+          <figure class="cert reveal">
+            <button class="cert-open" data-src="{{ url_for('static', filename=c.file) }}" data-caption="{{ c.caption }}">
+              <img src="{{ url_for('static', filename=c.file) }}" alt="{{ c.caption }}" loading="lazy">
+            </button>
+            <figcaption>{{ c.caption }}</figcaption>
+          </figure>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    <!-- ===== Contact ===== -->
+    <section id="contact" class="section section-invert">
+      <div class="container contact">
+        <div class="reveal">
+          <p class="section-num">07</p>
+          <h2 class="section-title big">Let's build<br>something.</h2>
+          <p class="lead">Open to internships and backend / Python roles.</p>
+        </div>
+        <ul class="contact-list reveal">
+          {% if profile.email %}<li><span class="mono">Email</span><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></li>{% endif %}
+          {% if profile.phone %}<li><span class="mono">Phone</span><a href="tel:{{ profile.phone|replace(' ', '') }}">{{ profile.phone }}</a></li>{% endif %}
+          <li><span class="mono">GitHub</span><a href="{{ profile.github }}" target="_blank" rel="noopener">{{ profile.github|replace('https://', '') }}</a></li>
+          <li><span class="mono">LinkedIn</span><a href="{{ profile.linkedin }}" target="_blank" rel="noopener">{{ profile.linkedin|replace('https://www.', '') }}</a></li>
+          {% if profile.location %}<li><span class="mono">Based in</span><span>{{ profile.location }}</span></li>{% endif %}
+        </ul>
+      </div>
+      <footer class="footer">© {{ year }} {{ profile.name }} · Built with Flask</footer>
+    </section>
+
+  </main>
+
+  <!-- Certificate lightbox -->
+  <div class="lightbox" hidden>
+    <button class="lightbox-close" aria-label="Close">×</button>
+    <img src="" alt="">
+    <p class="lightbox-caption"></p>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
