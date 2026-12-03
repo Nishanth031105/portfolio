@@ -42,11 +42,14 @@ EDUCATION = [
 ]
 
 PUBLICATION = {
-    "title": "WakeNet: Real-Time Driver Drowsiness Detection Using YOLOv8 and Vision Transformers",
-    "journal": "IJARBEST, Vol. 12, Issue 9, September 2026, pp. 40–47",
-    "conference": "Presented at the 17th International Conference on Recent Engineering and Technology (ICRET 2026)",
+    "title": "WakeNet: A Deep-Learning Model for Real-Time Drowsiness Detection",
+    "journal": "ICRET 2026 · 8–9 May 2026 · Sai Vidya Institute of Technology, Bengaluru",  # small label above the title
+    "conference": (
+        "Presented at the 17th International Conference on Recent Engineering and Technology (ICRET 2026), "
+        "organised with Samarkand State University, Uzbekistan and OSIET, India"
+    ),
     "authors": "Dr. Sunita Chalageri, Priyadharshini E P, Namratha M H, Nishanth P, Nikhil Kumar P E",
-    "url": "https://ijarbest.com/journal/V12i9",
+    "url": "",  # no public link for the conference paper
     "summary": (
         "Co-authored research combining YOLOv8 face-region detection with Vision Transformers "
         "and CLAHE low-light enhancement to catch micro-blinks and yawns in real time."
