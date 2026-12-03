@@ -112,11 +112,6 @@ PROJECTS = [
 # Achievements timeline (left). "kicker" is the small label above each title.
 ACHIEVEMENTS = [
     {
-        "kicker": "Research · 2026",
-        "title": "WakeNet published in IJARBEST",
-        "detail": "Vol. 12, Issue 9 (September 2026). Co-authored with Dr. Sunita Chalageri and team.",
-    },
-    {
         "kicker": "Conference · 2026",
         "title": "Presented at ICRET 2026",
         "detail": "17th International Conference on Recent Engineering and Technology, Sai Vidya Institute of Technology, Bengaluru.",
