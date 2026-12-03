@@ -62,23 +62,15 @@ PUBLICATION = {
 
 PROJECTS = [
     {
-        "name": "Traffic Congestion Prediction",
-        "kicker": "Data · Python",
-        "summary": "Predicts traffic congestion using histogram analysis and real-time data.",
+        "name": "NoNap",
+        "kicker": "Team project · Road safety",
+        "summary": "Real-time driver drowsiness detection app built on the WakeNet research.",
         "highlights": [
-            "Processes historical and real-time traffic data to analyse traffic patterns and estimate congestion levels.",
-            "Applies data-processing and prediction techniques to flag congestion-prone routes and support better route planning.",
+            "Analyses live camera feeds with computer vision and Vision Transformers to detect signs of drowsiness.",
+            "Detects fatigue early and alerts the driver to help reduce accidents caused by drowsy driving.",
         ],
-        "stack": ["Python", "Real-time data processing"],
-        "links": [{"label": "Code", "url": "https://github.com/Nishanth031105/traffic-conjestion"}],
-    },
-    {
-        "name": "AquaAlert",
-        "kicker": "Disaster management",
-        "summary": "A flood management and early-alert system.",
-        "highlights": [],
-        "stack": ["HTML", "CSS"],
-        "links": [{"label": "Code", "url": "https://github.com/Nishanth031105/AquaAlert"}],
+        "stack": ["Python", "YOLOv8", "ViT", "FastAPI"],
+        "links": [{"label": "View on GitHub", "url": "https://github.com/priyadharshiniep05/NoNap"}],
     },
     {
         "name": "Gig Platform",
@@ -89,18 +81,33 @@ PROJECTS = [
             "Designed the MySQL database schema and wrote the SQL queries for users, jobs, applications and platform data.",
         ],
         "stack": ["Python", "SQL", "MySQL"],
-        "links": [{"label": "Code", "url": "https://github.com/Nishanth031105/gig-platform"}],
+        "links": [{"label": "View on GitHub", "url": "https://github.com/Nishanth031105/gig-platform"}],
     },
     {
-        "name": "NoNap",
-        "kicker": "Team project · Road safety",
-        "summary": "Real-time driver drowsiness detection app built on the WakeNet research.",
+        "name": "Traffic Congestion Prediction",
+        "kicker": "Data · Python",
+        "summary": "Predicts traffic congestion using histogram analysis and real-time data.",
         "highlights": [
-            "Analyses live camera feeds with computer vision and Vision Transformers to detect signs of drowsiness.",
-            "Detects fatigue early and alerts the driver to help reduce accidents caused by drowsy driving.",
+            "Processes historical and real-time traffic data to analyse traffic patterns and estimate congestion levels.",
+            "Applies data-processing and prediction techniques to flag congestion-prone routes and support better route planning.",
         ],
-        "stack": ["Python", "YOLOv8", "ViT", "FastAPI"],
-        "links": [{"label": "Code", "url": "https://github.com/priyadharshiniep05/NoNap"}],
+        "stack": ["Python", "Real-time data processing"],
+        "links": [{"label": "View on GitHub", "url": "https://github.com/Nishanth031105/traffic-conjestion"}],
+    },
+    {
+        "name": "AquaAlert",
+        "kicker": "Disaster resilience · ML",
+        "summary": (
+            "A hyperlocal flood-prediction and community alert system for municipalities, "
+            "emergency responders and residents, built so warnings reach people even with weak or no internet."
+        ),
+        "highlights": [
+            "Random Forest model turns live rainfall and river-level data into a flood-risk score.",
+            "SMS and push alerts through Twilio, so warnings reach people with poor connectivity.",
+            "Installable app that works offline, with live flood-zone maps and crowd-sourced flood reports.",
+        ],
+        "stack": ["Python", "Flask", "scikit-learn", "Twilio", "Leaflet.js", "Chart.js", "PWA"],
+        "links": [{"label": "View on GitHub", "url": "https://github.com/Nishanth031105/AquaAlert"}],
     },
 ]
 
