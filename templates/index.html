@@ -50,9 +50,9 @@
           <p class="hero-tagline">{{ profile.tagline }}</p>
           <div class="hero-actions">
             {% if profile.resume_pdf %}
-            <a href="{{ url_for('static', filename=profile.resume_pdf) }}" class="btn btn-solid" download>
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
-              Download résumé
+            <a href="{{ url_for('static', filename=profile.resume_pdf) }}" class="btn btn-solid" target="_blank" rel="noopener">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              View résumé
             </a>
             {% endif %}
             {% if publication %}
@@ -249,7 +249,6 @@
           {% if profile.location %}<li><span class="mono">Based in</span><span>{{ profile.location }}</span></li>{% endif %}
         </ul>
       </div>
-      <footer class="footer">© {{ year }} {{ profile.name }} · Built with Flask</footer>
     </section>
 
   </main>
