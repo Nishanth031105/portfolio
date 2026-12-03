@@ -138,16 +138,41 @@
           <p class="section-num">03</p>
           <h2 class="section-title">Research</h2>
         </div>
-        <article class="paper reveal">
-          <p class="mono">{{ publication.journal }}</p>
-          <h3 class="paper-title">{{ publication.title }}</h3>
-          <p>{{ publication.summary }}</p>
-          <p class="muted">{{ publication.authors }}</p>
-          <p class="muted">{{ publication.conference }}</p>
-          {% if publication.url %}
-          <a href="{{ publication.url }}" class="btn btn-line-invert" target="_blank" rel="noopener">Read the paper ↗</a>
+        <div class="research-grid">
+          <article class="paper reveal">
+            <p class="mono">{{ publication.journal }}</p>
+            <h3 class="paper-title">{{ publication.title }}</h3>
+            <p>{{ publication.summary }}</p>
+            <p class="muted">{{ publication.authors }}</p>
+            <p class="muted">{{ publication.conference }}</p>
+            {% if publication.url %}
+            <a href="{{ publication.url }}" class="btn btn-line-invert" target="_blank" rel="noopener">Read the paper ↗</a>
+            {% endif %}
+          </article>
+          {% if publication.pipeline or publication.metrics %}
+          <aside class="research-panel reveal" aria-label="Model pipeline and results">
+            {% if publication.pipeline %}
+            <ol class="pipeline">
+              {% for step in publication.pipeline %}
+              {% if not loop.first %}<li class="arrow" aria-hidden="true">&rarr;</li>{% endif %}
+              <li class="step{% if loop.last %} last{% endif %}">{{ step }}</li>
+              {% endfor %}
+            </ol>
+            {% endif %}
+            {% if publication.metrics %}
+            <div class="metrics">
+              {% for m in publication.metrics %}
+              <div class="metric">
+                <strong>{{ m.value }}</strong>
+                <span>{{ m.label }}</span>
+              </div>
+              {% endfor %}
+            </div>
+            {% endif %}
+            {% if publication.evaluated_on %}<p class="metrics-note">{{ publication.evaluated_on }}</p>{% endif %}
+          </aside>
           {% endif %}
-        </article>
+        </div>
       </div>
     </section>
     {% endif %}

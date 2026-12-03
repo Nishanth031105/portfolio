@@ -59,6 +59,15 @@ PUBLICATION = {
         "Co-authored research combining YOLOv8 face-region detection with Vision Transformers "
         "and CLAHE low-light enhancement to catch micro-blinks and yawns in real time."
     ),
+    # Side panel: model pipeline (last step is highlighted) and headline results
+    "pipeline": ["Camera", "CLAHE", "YOLOv8", "ViT", "Alert"],
+    "metrics": [
+        {"value": "97.2%", "label": "Accuracy, normal lighting"},
+        {"value": "92.8%", "label": "Accuracy, low light"},
+        {"value": "~30 ms", "label": "Average inference per frame"},
+        {"value": "~33 FPS", "label": "Effective frame rate"},
+    ],
+    "evaluated_on": "Evaluated on the UTA-RLDD and DDD benchmark datasets",
 }
 
 PROJECTS = [
