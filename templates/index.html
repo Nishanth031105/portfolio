@@ -14,8 +14,9 @@
 
   <!-- ===== Top bar ===== -->
   <header class="topbar">
-    <a href="#home" class="brand">{{ profile.initials }}</a>
+    <a href="#home" class="brand">{{ profile.name }}</a>
     <nav class="nav">
+      <a href="#home">Home</a>
       {% if profile.about or education %}<a href="#about">About</a>{% endif %}
       {% if skills %}<a href="#skills">Skills</a>{% endif %}
       {% if publication %}<a href="#research">Research</a>{% endif %}
@@ -31,35 +32,51 @@
 
   <main class="snap">
 
-    <!-- ===== Hero (split screen) ===== -->
+    <!-- ===== Hero ===== -->
     <section id="home" class="section hero">
-      <div class="hero-left reveal">
-        <p class="eyebrow">Portfolio · {{ year }}</p>
-        <h1 class="hero-name">{{ profile.name }}</h1>
-        <p class="hero-title">{{ profile.title }}</p>
-        <p class="hero-tagline">{{ profile.tagline }}</p>
-        <div class="hero-actions">
-          <a href="#projects" class="btn btn-solid">View projects</a>
-          {% if profile.resume_pdf %}
-          <a href="{{ url_for('static', filename=profile.resume_pdf) }}" class="btn btn-line" target="_blank" rel="noopener">Résumé</a>
+      <div class="container hero-grid">
+        <div class="hero-photo reveal">
+          {% if photo %}
+            <img src="{{ url_for('static', filename=photo) }}" alt="Portrait of {{ profile.name }}" class="portrait">
           {% else %}
-          <a href="#contact" class="btn btn-line">Get in touch</a>
+            <div class="monogram" aria-hidden="true">{{ profile.initials }}</div>
           {% endif %}
         </div>
-        <ul class="hero-meta">
-          {% if profile.location %}<li>{{ profile.location }}</li>{% endif %}
-          <li><a href="{{ profile.github }}" target="_blank" rel="noopener">GitHub ↗</a></li>
-          <li><a href="{{ profile.linkedin }}" target="_blank" rel="noopener">LinkedIn ↗</a></li>
-        </ul>
+        <div class="hero-text reveal">
+          {% if profile.status %}<p class="status-badge"><span class="dot"></span>{{ profile.status }}</p>{% endif %}
+          <p class="hello">Hello, I am</p>
+          <h1 class="hero-name">{{ profile.name }}</h1>
+          <p class="hero-title">{{ profile.title }}</p>
+          <p class="hero-tagline">{{ profile.tagline }}</p>
+          <div class="hero-actions">
+            {% if profile.resume_pdf %}
+            <a href="{{ url_for('static', filename=profile.resume_pdf) }}" class="btn btn-solid" download>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+              Download résumé
+            </a>
+            {% endif %}
+            {% if publication %}
+            <a href="#research" class="btn btn-line">Read my research</a>
+            {% else %}
+            <a href="#projects" class="btn btn-line">View projects</a>
+            {% endif %}
+          </div>
+          <ul class="hero-chips">
+            {% if profile.email %}
+            <li><a href="mailto:{{ profile.email }}">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>{{ profile.email }}</a></li>
+            {% endif %}
+            <li><a href="{{ profile.linkedin }}" target="_blank" rel="noopener">
+              <svg class="ico ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a1 1 0 011 1v16a1 1 0 01-1 1H4a1 1 0 01-1-1V4a1 1 0 011-1zm3.3 6.8H5v8.4h2.3V9.8zM6.2 6a1.3 1.3 0 100 2.7 1.3 1.3 0 000-2.7zM19 13.3c0-2.3-1.2-3.7-3.2-3.7-1.2 0-2 .6-2.4 1.3V9.8h-2.2v8.4h2.3v-4.4c0-1.1.4-1.9 1.4-1.9s1.4.8 1.4 2v4.3H19v-4.9z"/></svg>LinkedIn</a></li>
+            <li><a href="{{ profile.github }}" target="_blank" rel="noopener">
+              <svg class="ico ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 015 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0012 2z"/></svg>GitHub</a></li>
+            {% if profile.location %}
+            <li><span>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>{{ profile.location }}</span></li>
+            {% endif %}
+          </ul>
+        </div>
       </div>
-      <div class="hero-right reveal">
-        {% if photo %}
-          <img src="{{ url_for('static', filename=photo) }}" alt="Portrait of {{ profile.name }}" class="portrait">
-        {% else %}
-          <div class="monogram" aria-hidden="true">{{ profile.initials }}</div>
-        {% endif %}
-      </div>
-      <a href="#{{ 'about' if (profile.about or education) else 'projects' }}" class="scroll-cue" aria-label="Scroll down">Scroll ↓</a>
     </section>
 
     <!-- ===== About + Education ===== -->

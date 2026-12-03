@@ -10,7 +10,8 @@ PROFILE = {
     "name": "Nishanth P",
     "initials": "NP",  # shown in the hero if static/img/profile.jpg is missing
     "title": "Aspiring Software Developer",
-    "tagline": "Final-year CSE student · Python, SQL & Flask · Seeking software developer roles",
+    "status": "Open to Software Developer internships and roles",  # small badge above the name
+    "tagline": "Final-year CSE student who builds real-time AI/ML and web applications with Python, SQL and Flask.",
     "location": "Bengaluru, India",
     "about": (
         "Final-year Computer Science & Engineering student at K S Institute of Technology with hands-on "
