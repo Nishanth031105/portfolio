@@ -579,9 +579,8 @@ body { animation: pageIn .6s var(--ease) both; }
 /* ---------- Achievements ---------- */
 .achieve-grid {
   display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: clamp(2rem, 5vw, 4.5rem);
-  align-items: start;
+  grid-template-columns: 1fr;
+  max-width: 860px;
 }
 .achieve-timeline { position: relative; padding-left: 2.2rem; }
 .achieve-timeline::before {
@@ -609,16 +608,6 @@ body { animation: pageIn .6s var(--ease) both; }
 .achieve-timeline h3 { font-family: var(--serif); font-weight: 700; font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.25; }
 .achieve-timeline p:not(.mono) { color: var(--grey-700); margin-top: .25rem; }
 
-.courses-card {
-  padding: clamp(1.5rem, 3vw, 2.2rem);
-  background: var(--white);
-  border: 1px solid var(--grey-100);
-  border-radius: 24px;
-  box-shadow: 0 20px 44px rgba(120, 80, 50, .08);
-}
-.courses-card h3 { font-family: var(--serif); font-weight: 700; font-size: 1.6rem; margin-bottom: 1rem; }
-.courses-card li { padding: .9rem 0; border-bottom: 1px solid var(--grey-100); color: var(--grey-700); }
-.courses-card li:last-child { border-bottom: 0; padding-bottom: 0; }
 
 @media (max-width: 900px) {
   .achieve-grid { grid-template-columns: 1fr; }

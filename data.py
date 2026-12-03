@@ -138,11 +138,5 @@ ACHIEVEMENTS = [
     },
 ]
 
-# Courses & Training card (right)
-COURSES = [
-    "Introduction to Machine Learning: NPTEL, IIT Madras",
-    "3-Day Workshop on Generative AI: K S Institute of Technology & Computer Society of India",
-]
-
 # Certificates: just drop .jpg / .png / .webp images into static/certificates/.
 # The file name becomes the caption ("aws-cloud-practitioner.png" -> "Aws Cloud Practitioner").

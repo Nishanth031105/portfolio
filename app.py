@@ -43,7 +43,6 @@ def index():
         publication=data.PUBLICATION,
         projects=data.PROJECTS,
         achievements=data.ACHIEVEMENTS,
-        courses=data.COURSES,
         certificates=list_certificates(),
         photo=find_profile_photo(),
         year=date.today().year,
