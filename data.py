@@ -97,16 +97,12 @@ PROJECTS = [
     {
         "name": "AquaAlert",
         "kicker": "Disaster resilience · ML",
-        "summary": (
-            "A hyperlocal flood-prediction and community alert system for municipalities, "
-            "emergency responders and residents, built so warnings reach people even with weak or no internet."
-        ),
+        "summary": "A hyperlocal flood-prediction and community alert system that reaches people even with weak internet.",
         "highlights": [
             "Random Forest model turns live rainfall and river-level data into a flood-risk score.",
-            "SMS and push alerts through Twilio, so warnings reach people with poor connectivity.",
-            "Installable app that works offline, with live flood-zone maps and crowd-sourced flood reports.",
+            "SMS alerts via Twilio, plus an offline-ready app with live flood-zone maps.",
         ],
-        "stack": ["Python", "Flask", "scikit-learn", "Twilio", "Leaflet.js", "Chart.js", "PWA"],
+        "stack": ["Python", "Flask", "scikit-learn", "Twilio", "PWA"],
         "links": [{"label": "View on GitHub", "url": "https://github.com/Nishanth031105/AquaAlert"}],
     },
 ]
