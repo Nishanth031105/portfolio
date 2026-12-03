@@ -18,10 +18,9 @@
     <nav class="nav">
       <a href="#home">Home</a>
       {% if profile.about or education %}<a href="#about">About</a>{% endif %}
-      {% if skills %}<a href="#skills">Skills</a>{% endif %}
       {% if publication %}<a href="#research">Research</a>{% endif %}
       <a href="#projects">Projects</a>
-      {% if experience %}<a href="#experience">Experience</a>{% endif %}
+      {% if achievements or courses %}<a href="#achievements">Achievements</a>{% endif %}
       {% if certificates %}<a href="#certificates">Certificates</a>{% endif %}
       <a href="#contact">Contact</a>
     </nav>
@@ -108,28 +107,6 @@
     </section>
     {% endif %}
 
-    <!-- ===== Skills ===== -->
-    {% if skills %}
-    <section id="skills" class="section">
-      <div class="container">
-        <div class="reveal">
-          <p class="section-num">02</p>
-          <h2 class="section-title">Skills</h2>
-        </div>
-        <div class="skills-grid">
-          {% for s in skills %}
-          <div class="skill-row reveal">
-            <span class="skill-group">{{ s.group }}</span>
-            <ul class="chips">
-              {% for item in s["items"] %}<li>{{ item }}</li>{% endfor %}
-            </ul>
-          </div>
-          {% endfor %}
-        </div>
-      </div>
-    </section>
-    {% endif %}
-
     <!-- ===== Research ===== -->
     {% if publication %}
     <section id="research" class="section section-invert">
@@ -209,25 +186,35 @@
       </div>
     </section>
 
-    <!-- ===== Experience ===== -->
-    {% if experience %}
-    <section id="experience" class="section">
+    <!-- ===== Achievements ===== -->
+    {% if achievements or courses %}
+    <section id="achievements" class="section">
       <div class="container">
         <div class="reveal">
           <p class="section-num">05</p>
-          <h2 class="section-title">Experience</h2>
+          <h2 class="section-title">Achievements</h2>
         </div>
-        <ul class="timeline timeline-wide">
-          {% for x in experience %}
-          <li class="reveal">
-            <span class="mono">{{ x.dates }}</span>
-            <strong>{{ x.role }} · {{ x.org }}</strong>
-            {% if x.points %}
-            <ul class="bullets">{% for pt in x.points %}<li>{{ pt }}</li>{% endfor %}</ul>
-            {% endif %}
-          </li>
-          {% endfor %}
-        </ul>
+        <div class="achieve-grid">
+          {% if achievements %}
+          <ul class="achieve-timeline">
+            {% for a in achievements %}
+            <li class="reveal">
+              <p class="mono">{{ a.kicker }}</p>
+              <h3>{{ a.title }}</h3>
+              {% if a.detail %}<p>{{ a.detail }}</p>{% endif %}
+            </li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+          {% if courses %}
+          <aside class="courses-card reveal">
+            <h3>Courses &amp; Training</h3>
+            <ul>
+              {% for c in courses %}<li>{{ c }}</li>{% endfor %}
+            </ul>
+          </aside>
+          {% endif %}
+        </div>
       </div>
     </section>
     {% endif %}

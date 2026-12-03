@@ -41,14 +41,6 @@ EDUCATION = [
     },
 ]
 
-SKILLS = [
-    {"group": "Languages", "items": ["Python", "SQL"]},
-    {"group": "Web", "items": ["HTML", "CSS", "Flask"]},
-    {"group": "Databases", "items": ["MySQL"]},
-    {"group": "Tools", "items": ["Git", "GitHub", "VS Code", "MySQL Workbench"]},
-    {"group": "Core CS", "items": ["Data Structures & Algorithms", "OOP", "Operating Systems", "Computer Networks"]},
-]
-
 PUBLICATION = {
     "title": "WakeNet: Real-Time Driver Drowsiness Detection Using YOLOv8 and Vision Transformers",
     "journal": "IJARBEST, Vol. 12, Issue 9, September 2026, pp. 40–47",
@@ -117,19 +109,39 @@ PROJECTS = [
     },
 ]
 
-EXPERIENCE = [
+# Achievements timeline (left). "kicker" is the small label above each title.
+ACHIEVEMENTS = [
     {
-        "role": "Volunteer",
-        "org": "Sentinel Hack 6.0",
-        "dates": "April 2026",
-        "points": ["Volunteered at the 24-hour state-level hackathon organised by the CSE department, K S Institute of Technology."],
+        "kicker": "Research · 2026",
+        "title": "WakeNet published in IJARBEST",
+        "detail": "Vol. 12, Issue 9 (September 2026). Co-authored with Dr. Sunita Chalageri and team.",
     },
     {
-        "role": "Participant",
-        "org": "Hackathons",
-        "dates": "Multiple events",
-        "points": ["Hackzion v2, Hackzion v3, Axiom, Nullpoint and Innovathon."],
+        "kicker": "Conference · 2026",
+        "title": "Presented at ICRET 2026",
+        "detail": "17th International Conference on Recent Engineering and Technology, Sai Vidya Institute of Technology, Bengaluru.",
     },
+    {
+        "kicker": "Volunteering · 2026",
+        "title": "Volunteer, Sentinel Hack 6.0",
+        "detail": "24-hour state-level hackathon run by the CSE department, K S Institute of Technology.",
+    },
+    {
+        "kicker": "Hackathons",
+        "title": "Participant in 5 hackathons",
+        "detail": "Hackzion v2, Hackzion v3 (national level, AIML), Axiom (state level), Nullpoint and Innovathon.",
+    },
+    {
+        "kicker": "Certification · 2026",
+        "title": "NPTEL: Introduction to Machine Learning",
+        "detail": "12-week course by IIT Madras, Jan–Apr 2026.",
+    },
+]
+
+# Courses & Training card (right)
+COURSES = [
+    "Introduction to Machine Learning: NPTEL, IIT Madras",
+    "3-Day Workshop on Generative AI: K S Institute of Technology & Computer Society of India",
 ]
 
 # Certificates: just drop .jpg / .png / .webp images into static/certificates/.
